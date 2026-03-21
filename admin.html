@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador - THE BROTHERS BARBERS KENJOR</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+    <div class="admin-container">
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+            <div class="logo-admin">
+                <h2>ADMIN PANEL</h2>
+            </div>
+            <nav class="admin-nav">
+                <button class="nav-btn active" data-section="dashboard">📊 Dashboard</button>
+                <button class="nav-btn" data-section="barbers">💈 Barberos</button>
+                <button class="nav-btn" data-section="appointments">📅 Citas</button>
+                <button class="nav-btn" data-section="clients">👥 Clientes</button>
+                <button class="nav-btn" data-section="settings">⚙️ Configuración</button>
+                <button class="nav-btn logout" id="logoutBtn">🚪 Salir</button>
+            </nav>
+        </aside>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 id="adminTitle">Dashboard</h1>
+                <div class="admin-user-info">
+                    <span id="adminUsername">Administrador</span>
+                    <span id="currentDate"></span>
+                </div>
+            </header>
+
+            <div class="admin-content">
+                <!-- DASHBOARD -->
+                <section id="dashboard" class="admin-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total de Citas</h3>
+                            <p id="totalAppointments" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Citas Hoy</h3>
+                            <p id="todayAppointments" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Clientes Registrados</h3>
+                            <p id="totalClients" class="stat-number">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Ingresos (Hoy)</h3>
+                            <p id="totalRevenue" class="stat-number">$0</p>
+                        </div>
+                    </div>
+                    <div class="agenda-preview">
+                        <h2>Próximas Citas</h2>
+                        <div id="upcomingAppointments" class="appointments-list"></div>
+                    </div>
+                </section>
+
+                <!-- GESTIÓN DE BARBEROS -->
+                <section id="barbers" class="admin-section hidden">
+                    <h2>Gestión de Barberos</h2>
+                    
+                    <div class="barbers-management">
+                        <div class="barber-card-admin">
+                            <h3>JORDAN</h3>
+                            <div class="schedule-form">
+                                <label>Días Habilitados:</label>
+                                <div class="days-checkbox">
+                                    <label><input type="checkbox" value="Lunes"> Lunes</label>
+                                    <label><input type="checkbox" value="Martes"> Martes</label>
+                                    <label><input type="checkbox" value="Miércoles"> Miércoles</label>
+                                    <label><input type="checkbox" value="Jueves"> Jueves</label>
+                                    <label><input type="checkbox" value="Viernes"> Viernes</label>
+                                    <label><input type="checkbox" value="Sábado"> Sábado</label>
+                                </div>
+
+                                <label>Hora de Inicio:</label>
+                                <input type="time" class="barber-start-time" data-barber="JORDAN">
+
+                                <label>Hora de Cierre:</label>
+                                <input type="time" class="barber-end-time" data-barber="JORDAN">
+
+                                <label>Rango entre turnos (minutos):</label>
+                                <input type="number" class="barber-slot-duration" data-barber="JORDAN" min="15" max="60" value="30">
+
+                                <button class="btn-save" onclick="saveBarberSchedule('JORDAN')">Guardar Horario</button>
+                            </div>
+                        </div>
+
+                        <div class="barber-card-admin">
+                            <h3>KENLLY</h3>
+                            <div class="schedule-form">
+                                <label>Días Habilitados:</label>
+                                <div class="days-checkbox">
+                                    <label><input type="checkbox" value="Lunes"> Lunes</label>
+                                    <label><input type="checkbox" value="Martes"> Martes</label>
+                                    <label><input type="checkbox" value="Miércoles"> Miércoles</label>
+                                    <label><input type="checkbox" value="Jueves"> Jueves</label>
+                                    <label><input type="checkbox" value="Viernes"> Viernes</label>
+                                    <label><input type="checkbox" value="Sábado"> Sábado</label>
+                                </div>
+
+                                <label>Hora de Inicio:</label>
+                                <input type="time" class="barber-start-time" data-barber="KENLLY">
+
+                                <label>Hora de Cierre:</label>
+                                <input type="time" class="barber-end-time" data-barber="KENLLY">
+
+                                <label>Rango entre turnos (minutos):</label>
+                                <input type="number" class="barber-slot-duration" data-barber="KENLLY" min="15" max="60" value="30">
+
+                                <button class="btn-save" onclick="saveBarberSchedule('KENLLY')">Guardar Horario</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- GESTIÓN DE CITAS -->
+                <section id="appointments" class="admin-section hidden">
+                    <h2>Gestión de Citas</h2>
+                    <div class="appointments-filter">
+                        <input type="date" id="filterDate">
+                        <select id="filterBarber">
+                            <option value="">Todos los Barberos</option>
+                            <option value="JORDAN">JORDAN</option>
+                            <option value="KENLLY">KENLLY</option>
+                        </select>
+                        <button onclick="filterAppointments()">Filtrar</button>
+                    </div>
+                    <div id="appointmentsList" class="appointments-list-admin"></div>
+                </section>
+
+                <!-- BASE DE DATOS DE CLIENTES -->
+                <section id="clients" class="admin-section hidden">
+                    <h2>Base de Datos de Clientes</h2>
+                    <div class="clients-filter">
+                        <input type="text" id="searchClientName" placeholder="Buscar por nombre">
+                        <input type="tel" id="searchClientPhone" placeholder="Buscar por teléfono">
+                        <button onclick="filterClients()">Buscar</button>
+                    </div>
+                    <div id="clientsList" class="clients-list-admin"></div>
+                </section>
+
+                <!-- CONFIGURACIÓN -->
+                <section id="settings" class="admin-section hidden">
+                    <h2>Configuración de la Marca</h2>
+                    
+                    <div class="settings-group">
+                        <h3>Información de la Marca</h3>
+                        <label>Nombre de la Marca:</label>
+                        <input type="text" id="brandNameInput" placeholder="THE BROTHERS BARBERS KENJOR">
+                        
+                        <label>Subtítulo:</label>
+                        <input type="text" id="brandSubtitleInput" placeholder="Agendar tu Cita">
+                        
+                        <label>Logo (URL):</label>
+                        <input type="text" id="brandLogoInput" placeholder="https://...">
+                        
+                        <label>Fondo (URL):</label>
+                        <input type="text" id="brandBackgroundInput" placeholder="https://...">
+                    </div>
+
+                    <div class="settings-group">
+                        <h3>Colores</h3>
+                        <label>Color Primario:</label>
+                        <input type="color" id="colorPrimary" value="#000000">
+                        
+                        <label>Color Secundario:</label>
+                        <input type="color" id="colorSecondary" value="#FF6600">
+                        
+                        <label>Color de Fondo:</label>
+                        <input type="color" id="colorBackground" value="#FFFFFF">
+                    </div>
+
+                    <button class="btn-save" onclick="saveSettings()">Guardar Configuración</button>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

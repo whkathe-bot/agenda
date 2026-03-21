@@ -1,25 +1,439 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
-    <title>The Brothers Barbers Appointment Scheduling</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BROTHERS BARBERS KENJOR - Agendar Cita</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
-        <h1>Book Your Appointment</h1>
-        <div class="progress-bar">
-            <div class="step active">Services</div>
-            <div class="step">Barber</div>
-            <div class="step">Date/Time</div>
-            <div class="step">Payment</div>
-            <div class="step">Confirmation</div>
+  <!-- FARO DE BARBERÍA ROJO-BLANCO-AZUL (FONDO) -->
+  <div class="barber-pole-bg">
+    <svg viewBox="0 0 150 500" xmlns="http://www.w3.org/2000/svg" class="pole-svg">
+      <defs>
+        <pattern id="barberpole" x="0" y="0" width="15" height="500" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+          <rect x="0" y="0" width="5" height="500" fill="#DC143C"/>
+          <rect x="5" y="0" width="5" height="500" fill="white"/>
+          <rect x="10" y="0" width="5" height="500" fill="#1E40AF"/>
+        </pattern>
+      </defs>
+      <circle cx="75" cy="30" r="25" fill="#FFD700" stroke="#DAA520" stroke-width="2"/>
+      <rect x="40" y="60" width="70" height="380" rx="25" fill="url(#barberpole)" stroke="#333" stroke-width="2"/>
+      <path d="M 75 60 Q 95 130 75 200 Q 55 270 75 340 Q 95 410 75 460" stroke="#DC143C" stroke-width="2" fill="none" opacity="0.6"/>
+      <circle cx="75" cy="58" r="28" fill="#FFD700" stroke="#DAA520" stroke-width="2"/>
+      <circle cx="75" cy="52" r="20" fill="white" stroke="#1E40AF" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">✂️</div>
+        <h1>THE BROTHERS</h1>
+        <h2>BARBERS <span class="kenjor" id="kenjor">KENJOR</span></h2>
+        <p>Reserva tu cita ahora</p>
+      </div>
+      <button id="adminOpen" class="admin-btn" title="Admin">⚙️</button>
+    </header>
+
+    <!-- BARRA DE PROGRESO -->
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-steps">
+        <div class="progress-step active" data-step="1">
+          <span class="step-circle">1</span>
+          <span class="step-label">Servicio</span>
         </div>
-        <div id="booking-steps">
-            <!-- Booking steps will be dynamically generated here -->
+        <div class="progress-step" data-step="2">
+          <span class="step-circle">2</span>
+          <span class="step-label">Barbero</span>
         </div>
+        <div class="progress-step" data-step="3">
+          <span class="step-circle">3</span>
+          <span class="step-label">Fecha/Hora</span>
+        </div>
+        <div class="progress-step" data-step="4">
+          <span class="step-circle">4</span>
+          <span class="step-label">Pago</span>
+        </div>
+        <div class="progress-step" data-step="5">
+          <span class="step-circle">5</span>
+          <span class="step-label">Datos</span>
+        </div>
+      </div>
     </div>
+
+    <!-- FORMULARIO CON PASOS -->
+    <form id="formCita" class="form-appointment">
+      
+      <!-- PASO 1: SERVICIOS -->
+      <section class="step-section active" data-step="1">
+        <h3>📋 Paso 1: Selecciona un Servicio</h3>
+        <div class="services-grid">
+          <label class="service-option">
+            <input type="radio" name="servicio" value="Corte" data-precio="18000" required>
+            <div class="option-box">
+              <span class="option-icon">✂️</span>
+              <span class="option-name">Corte</span>
+              <span class="option-price">$18.000</span>
+            </div>
+          </label>
+          <label class="service-option">
+            <input type="radio" name="servicio" value="Barba" data-precio="5000" required>
+            <div class="option-box">
+              <span class="option-icon">🧔</span>
+              <span class="option-name">Barba</span>
+              <span class="option-price">$5.000</span>
+            </div>
+          </label>
+          <label class="service-option">
+            <input type="radio" name="servicio" value="Mikey" data-precio="4000" required>
+            <div class="option-box">
+              <span class="option-icon">✨</span>
+              <span class="option-name">Mikey</span>
+              <span class="option-price">$4.000</span>
+            </div>
+          </label>
+          <label class="service-option">
+            <input type="radio" name="servicio" value="Cejas" data-precio="4000" required>
+            <div class="option-box">
+              <span class="option-icon">👁️</span>
+              <span class="option-name">Cejas</span>
+              <span class="option-price">$4.000</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- PASO 2: BARBERO -->
+      <section class="step-section hidden" data-step="2">
+        <h3>💈 Paso 2: Elige tu Barbero</h3>
+        <div class="barber-selection">
+          <label class="barber-option">
+            <input type="radio" name="barbero" value="JORDAN" required>
+            <div class="barber-box">
+              <span class="barber-name">JORDAN</span>
+              <span class="barber-status">⭐ Disponible</span>
+            </div>
+          </label>
+          <label class="barber-option">
+            <input type="radio" name="barbero" value="KENLLY" required>
+            <div class="barber-box">
+              <span class="barber-name">KENLLY</span>
+              <span class="barber-status">⭐ Disponible</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- PASO 3: FECHA Y HORA -->
+      <section class="step-section hidden" data-step="3">
+        <h3>📅 Paso 3: Selecciona Fecha y Hora</h3>
+        <div class="datetime-grid">
+          <div class="form-group">
+            <label>📆 Fecha</label>
+            <input type="date" name="fecha" required>
+          </div>
+          <div class="form-group">
+            <label>🕐 Hora</label>
+            <select name="hora" required>
+              <option value="">-- Selecciona hora --</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- PASO 4: MÉTODO DE PAGO -->
+      <section class="step-section hidden" data-step="4">
+        <h3>💳 Paso 4: Método de Pago</h3>
+        <div class="payment-grid">
+          <label class="payment-option">
+            <input type="radio" name="pago" value="Efectivo" required>
+            <div class="payment-box">
+              <span class="payment-icon">💵</span>
+              <span class="payment-name">Efectivo</span>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="pago" value="Débito" required>
+            <div class="payment-box">
+              <span class="payment-icon">💳</span>
+              <span class="payment-name">Débito</span>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="pago" value="Crédito" required>
+            <div class="payment-box">
+              <span class="payment-icon">💰</span>
+              <span class="payment-name">Crédito</span>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="pago" value="Transferencia" required>
+            <div class="payment-box">
+              <span class="payment-icon">🏦</span>
+              <span class="payment-name">Transferencia</span>
+            </div>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="pago" value="Nequi/Daviplata" required>
+            <div class="payment-box">
+              <span class="payment-icon">📱</span>
+              <span class="payment-name">Nequi/Daviplata</span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- PASO 5: DATOS PERSONALES -->
+      <section class="step-section hidden" data-step="5">
+        <h3>👤 Paso 5: Tus Datos</h3>
+        <div class="form-group">
+          <label>📝 Tu Nombre</label>
+          <input type="text" name="nombre" placeholder="Ej: Juan García" required>
+        </div>
+        <div class="form-group">
+          <label>📱 Tu Teléfono</label>
+          <input type="tel" name="telefono" placeholder="Ej: 3101234567" required>
+        </div>
+        
+        <!-- RESUMEN DE CITA -->
+        <div class="summary-box">
+          <h4>📋 Resumen de tu Cita</h4>
+          <div class="summary-item">
+            <span class="summary-label">Servicio:</span>
+            <span class="summary-value" id="summaryServicio">-</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Barbero:</span>
+            <span class="summary-value" id="summaryBarbero">-</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Fecha:</span>
+            <span class="summary-value" id="summaryFecha">-</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Hora:</span>
+            <span class="summary-value" id="summaryHora">-</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">Pago:</span>
+            <span class="summary-value" id="summaryPago">-</span>
+          </div>
+          <div class="summary-item highlight">
+            <span class="summary-label">Costo:</span>
+            <span class="summary-value" id="summaryCosto">-</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTONES DE NAVEGACIÓN -->
+      <div class="button-group">
+        <button type="button" class="btn-back hidden" id="btnBack" onclick="goStep(-1)">← Atrás</button>
+        <button type="button" class="btn-next" id="btnNext" onclick="goStep(1)">Siguiente →</button>
+        <button type="submit" class="btn-submit hidden" id="btnSubmit">✂️ Confirmar Cita</button>
+      </div>
+    </form>
+
+    <!-- SECCIÓN: MIS CITAS -->
+    <div class="section-miscitas hidden">
+      <h3>🔍 Mis Citas</h3>
+      <div class="search-box">
+        <input type="tel" id="searchPhone" placeholder="Ingresa tu teléfono" maxlength="15">
+        <button id="searchBtn" class="btn-search">🔍 Buscar</button>
+      </div>
+      <div id="citasContainer"></div>
+      <button class="btn-back" onclick="volver()">← Volver</button>
+    </div>
+
+    <!-- TOGGLE PARA VER MIS CITAS -->
+    <div class="toggle-miscitas">
+      <button id="verMisCitasBtn" class="btn-miscitas">🔍 Ver Mis Citas</button>
+    </div>
+  </div>
+
+  <!-- MODAL: LOGIN ADMIN -->
+  <div id="adminModal" class="modal hidden">
+    <div class="modal-box">
+      <h3>🔐 Acceso Administrador</h3>
+      <input type="password" id="adminPass" placeholder="Contraseña" autofocus>
+      <div class="modal-buttons">
+        <button type="button" id="adminLogin" class="btn-primary">Entrar</button>
+        <button type="button" id="adminCancel" class="btn-secondary">Cancelar</button>
+      </div>
+      <div id="adminError" class="error-msg"></div>
+    </div>
+  </div>
+
+  <!-- PANEL ADMIN -->
+  <div id="adminPanel" class="admin-panel hidden">
+    <div class="admin-content">
+      <div class="admin-header">
+        <h2>⚙️ PANEL ADMINISTRADOR</h2>
+        <button type="button" id="closeAdmin" class="close-btn">✕</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" data-admin-tab="dashboard">📊 Dashboard</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="barberos">💈 Barberos</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="citas">📅 Citas</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="clientes">👥 Clientes</button>
+        <button type="button" class="admin-tab-btn" data-admin-tab="config">⚙️ Config</button>
+      </div>
+
+      <!-- DASHBOARD -->
+      <div id="dashboard" class="admin-section active">
+        <h3>Estadísticas del día</h3>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="totalCitas">0</div>
+            <div class="stat-label">Citas Hoy</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="totalIngresos">$0</div>
+            <div class="stat-label">Ingresos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="clientesHoy">0</div>
+            <div class="stat-label">Clientes</div>
+          </div>
+        </div>
+        <h4 style="color: var(--primary-red); margin-top: 30px; margin-bottom: 15px;">Próximas citas</h4>
+        <div id="proximasCitas" class="citas-list"></div>
+      </div>
+
+      <!-- BARBEROS -->
+      <div id="barberos" class="admin-section hidden">
+        <h3>💈 Horarios de Barberos</h3>
+        
+        <!-- JORDAN -->
+        <div class="barber-config-full">
+          <h4>👨‍💼 JORDAN</h4>
+          <div class="config-row">
+            <div class="config-item">
+              <label>⏰ Hora de Inicio</label>
+              <input type="time" id="jordan-start" value="09:00">
+            </div>
+            <div class="config-item">
+              <label>⏰ Hora de Cierre</label>
+              <input type="time" id="jordan-end" value="18:00">
+            </div>
+            <div class="config-item">
+              <label>⏱️ Duración por Cita (min)</label>
+              <select id="jordan-slot-duration">
+                <option value="15">15 min</option>
+                <option value="30" selected>30 min</option>
+                <option value="45">45 min</option>
+                <option value="60">60 min</option>
+              </select>
+            </div>
+          </div>
+          <div class="days-selector">
+            <label>📅 Días Habilitados</label>
+            <div id="jordan-days" class="days-grid">
+              <label><input type="checkbox" value="Lunes" checked> Lunes</label>
+              <label><input type="checkbox" value="Martes" checked> Martes</label>
+              <label><input type="checkbox" value="Miércoles" checked> Miércoles</label>
+              <label><input type="checkbox" value="Jueves" checked> Jueves</label>
+              <label><input type="checkbox" value="Viernes" checked> Viernes</label>
+              <label><input type="checkbox" value="Sábado" checked> Sábado</label>
+              <label><input type="checkbox" value="Domingo"> Domingo</label>
+            </div>
+          </div>
+          <button type="button" onclick="saveBarberHours('JORDAN')" class="btn-primary" style="width: 100%; margin-top: 15px;">💾 Guardar Horario</button>
+        </div>
+
+        <div style="margin: 30px 0; border-top: 2px solid #ddd;"></div>
+
+        <!-- KENLLY -->
+        <div class="barber-config-full">
+          <h4>👩‍💼 KENLLY</h4>
+          <div class="config-row">
+            <div class="config-item">
+              <label>⏰ Hora de Inicio</label>
+              <input type="time" id="kenlly-start" value="09:00">
+            </div>
+            <div class="config-item">
+              <label>⏰ Hora de Cierre</label>
+              <input type="time" id="kenlly-end" value="18:00">
+            </div>
+            <div class="config-item">
+              <label>⏱️ Duración por Cita (min)</label>
+              <select id="kenlly-slot-duration">
+                <option value="15">15 min</option>
+                <option value="30" selected>30 min</option>
+                <option value="45">45 min</option>
+                <option value="60">60 min</option>
+              </select>
+            </div>
+          </div>
+          <div class="days-selector">
+            <label>📅 Días Habilitados</label>
+            <div id="kenlly-days" class="days-grid">
+              <label><input type="checkbox" value="Lunes" checked> Lunes</label>
+              <label><input type="checkbox" value="Martes" checked> Martes</label>
+              <label><input type="checkbox" value="Miércoles" checked> Miércoles</label>
+              <label><input type="checkbox" value="Jueves" checked> Jueves</label>
+              <label><input type="checkbox" value="Viernes" checked> Viernes</label>
+              <label><input type="checkbox" value="Sábado" checked> Sábado</label>
+              <label><input type="checkbox" value="Domingo"> Domingo</label>
+            </div>
+          </div>
+          <button type="button" onclick="saveBarberHours('KENLLY')" class="btn-primary" style="width: 100%; margin-top: 15px;">💾 Guardar Horario</button>
+        </div>
+
+        <div class="barbero-info-box">
+          <h4>ℹ️ Información</h4>
+          <p>✅ Configura el horario de cada barbero independientemente</p>
+          <p>✅ Selecciona los días que trabaja cada barbero</p>
+          <p>✅ Define la duración de cada cita</p>
+          <p>✅ Los cambios se reflejarán automáticamente</p>
+        </div>
+      </div>
+
+      <!-- CITAS -->
+      <div id="citas" class="admin-section hidden">
+        <h3>Gestión de citas</h3>
+        <div id="adminCitasList" class="citas-list"></div>
+      </div>
+
+      <!-- CLIENTES -->
+      <div id="clientes" class="admin-section hidden">
+        <h3>Base de clientes</h3>
+        <div id="adminClientesList" class="clientes-list"></div>
+      </div>
+
+      <!-- CONFIG -->
+      <div id="config" class="admin-section hidden">
+        <h3>Personalización</h3>
+        <div class="config-group">
+          <label>Nombre de la marca:
+            <input type="text" id="brandName" value="THE BROTHERS BARBERS KENJOR">
+          </label>
+          <label>Logo (URL):
+            <input type="text" id="brandLogo" placeholder="https://ejemplo.com/logo.png">
+          </label>
+          <label>Color primario:
+            <input type="color" id="colorPrimary" value="#DC143C">
+          </label>
+          <label>Color secundario:
+            <input type="color" id="colorSecondary" value="#1E40AF">
+          </label>
+          <label>Fondo (URL):
+            <input type="text" id="backgroundImage" placeholder="https://ejemplo.com/fondo.jpg">
+          </label>
+          <button type="button" onclick="saveConfig()" class="btn-primary">💾 Guardar Configuración</button>
+        </div>
+      </div>
+
+      <button type="button" id="logoutAdmin" class="btn-logout">🚪 Cerrar sesión</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
 </body>
 </html>
